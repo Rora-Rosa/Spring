@@ -1,20 +1,21 @@
 package com.amor.esperanza;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/v2/KnustStudent")
+@RequestMapping("/api/AllStudentInformation")
 public class KnustStudentController {
 
-    @GetMapping
-    public List<KnustStudent> getStudents() {
-        return List.of(
+
+    // In memory list
+    private List<KnustStudent> students = new ArrayList<>(
+         List.of(
                 new KnustStudent(
-                        "Ella",
+                         "Ella",
                         20806612,
                         "Computer Science"
                 ),
@@ -33,8 +34,43 @@ public class KnustStudentController {
                         20806616,
                         "Mathematics"
                 )
+        )
+    );
 
-        );
+    @GetMapping()
+    public List<KnustStudent> getAllStudents() {
+        return students;
+    }
+
+    //Get a single student by id
+    @GetMapping("/{id}")
+    public KnustStudent getStudentById(@PathVariable Integer id) {
+        return students.stream()
+                .filter(student -> student.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+    }
+
+    // add a student
+    @PostMapping
+    public KnustStudent addStudent(@RequestBody KnustStudent student) {
+        students.add(student);
+        return student;
+    }
+
+    //delete a student
+    @DeleteMapping("/{id}")
+    public void deleteStudent(@PathVariable Integer id) {
+        students.removeIf(student -> student.getId().equals(id));
+    }
+
+
+
+
 
     }
-}
+
+
+
+
+

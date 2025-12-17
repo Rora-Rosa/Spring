@@ -1,11 +1,12 @@
 package com.amor.esperanza;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class KnustStudent {
     private String name;
     private Integer id;
-    private String Course;
+    private String course;
 
     public KnustStudent() {
     }
@@ -13,8 +14,10 @@ public class KnustStudent {
     public KnustStudent(String name, Integer id, String course) {
         this.name = name;
         this.id = id;
-        Course = course;
+        this.course = course;
     }
+
+
 
     public String getName() {
         return name;
@@ -33,23 +36,24 @@ public class KnustStudent {
     }
 
     public String getCourse() {
-        return Course;
+        return course;
     }
 
     public void setCourse(String course) {
-        Course = course;
+        course = course;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) return true;
+        if (!(o instanceof KnustStudent)) return false;
         KnustStudent that = (KnustStudent) o;
-        return Objects.equals(name, that.name) && Objects.equals(id, that.id) && Objects.equals(Course, that.Course);
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, id, Course);
+        return Objects.hash( id);
     }
 }
 
